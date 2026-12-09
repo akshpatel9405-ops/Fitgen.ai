@@ -1,80 +1,51 @@
-from fastapi import APIRouter, Depends, Header, HTTPException, status
+from fastapi import APIRouter, Depends
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
-from app.config import (
-    ACCESS_TOKEN_EXPIRE_MINUTES,
-    REMEMBER_ME_EXPIRE_DAYS,
-)
-from app.schemas.user import LoginRequest, RegisterRequest
+from app.schemas.user import RegisterRequest, LoginRequest
 from app.services.auth_service import (
+    register_user,
     authenticate_user,
     create_access_token,
     get_user_from_token,
     public_user,
-    register_user,
 )
 
-router = APIRouter(
-    prefix="/auth",
-    tags=["Authentication"],
-)
+router = APIRouter(prefix="/auth", tags=["Authentication"])
+bearer_scheme = HTTPBearer()
 
 
-def get_current_user(authorization: str | None = Header(default=None)):
-    if not authorization or not authorization.startswith("Bearer "):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Please sign in to continue.",
-        )
-
-    token = authorization.removeprefix("Bearer ").strip()
-
-    return get_user_from_token(token)
-
-
-@router.post("/register", status_code=status.HTTP_201_CREATED)
-def register(data: RegisterRequest):
+@router.post("/register", status_code=201)
+def register(payload: RegisterRequest):
     user = register_user(
-        full_name=data.full_name,
-        email=data.email,
-        password=data.password,
+        full_name=payload.full_name,
+        email=str(payload.email),
+        password=payload.password,
     )
-
-    token = create_access_token(user["id"])
-
-    return {
-        "message": "Your FitGenAI account has been created.",
-        "access_token": token,
-        "token_type": "bearer",
-        "user": public_user(user),
-    }
+    return {"user": public_user(user)}
 
 
 @router.post("/login")
-def login(data: LoginRequest):
+def login(payload: LoginRequest):
     user = authenticate_user(
-        email=data.email,
-        password=data.password,
+        email=str(payload.email),
+        password=payload.password,
     )
 
-    token = create_access_token(
-        user["id"],
-        remember_me=data.remember_me,
+    access_token = create_access_token(
+        user_id=user["id"],
+        remember_me=payload.remember_me,
     )
 
     return {
-        "message": "You have signed in successfully.",
-        "access_token": token,
+        "access_token": access_token,
         "token_type": "bearer",
         "user": public_user(user),
-        "expires_in": (
-            REMEMBER_ME_EXPIRE_DAYS * 24 * 60 * 60
-            if data.remember_me
-            else ACCESS_TOKEN_EXPIRE_MINUTES * 60
-        ),
     }
 
+
 @router.get("/me")
-def get_me(user=Depends(get_current_user)):
-    return {
-        "user": public_user(user),
-    }
+def get_me(
+    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
+):
+    user = get_user_from_token(credentials.credentials)
+    return {"user": public_user(user)}

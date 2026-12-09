@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import { api, tokenStore } from "./api";
 
 const BODYBUILDER_QUOTES = [
   {
@@ -54,6 +55,17 @@ function App() {
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(true);
   const [statusMessage, setStatusMessage] = useState("");
+  const [user, setUser] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  // Restore the session on page load (only if a token is saved)
+  useEffect(() => {
+    if (!tokenStore.get()) return;
+    api
+      .me()
+      .then(setUser)
+      .catch(() => tokenStore.clear());
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -244,12 +256,48 @@ function App() {
     }
   }, []);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!email.trim() || !password.trim() || (!isLogin && !fullName.trim())) {
+    if (submitting) return;
+
+    if (!email.trim() || !password) {
+      setStatusMessage("Please enter your email and password.");
       return;
     }
-    setStatusMessage("Your frontend is working! Authentication will be connected next.");
+    if (!isLogin) {
+      if (fullName.trim().length < 2) {
+        setStatusMessage("Please enter your full name.");
+        return;
+      }
+      if (password.length < 8) {
+        setStatusMessage("Password must be at least 8 characters.");
+        return;
+      }
+    }
+
+    setSubmitting(true);
+    setStatusMessage("");
+    try {
+      if (!isLogin) {
+        await api.register(fullName.trim(), email.trim(), password);
+      }
+      // After signing up we log in straight away (register returns no token)
+      const loggedIn = await api.login(email.trim(), password, isLogin ? rememberMe : true);
+      setUser(loggedIn);
+      setPassword("");
+    } catch (err) {
+      setStatusMessage(err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleSignOut = () => {
+    api.logout();
+    setUser(null);
+    setPassword("");
+    setStatusMessage("");
+    setIsLogin(true);
   };
 
   return (
@@ -376,6 +424,20 @@ function App() {
       <main className="auth" id="top">
         <div className="auth__main">
           <section className="panel" aria-labelledby="signin-title">
+            {user ? (
+              <>
+                <h1 className="panel__title" id="signin-title">
+                  Welcome, {user.full_name.split(" ")[0]}!
+                </h1>
+                <p className="panel__sub">You're signed in as {user.email}.</p>
+                <div className="cta-slot">
+                  <button className="cta" type="button" onClick={handleSignOut}>
+                    Sign out
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
             <h1 className="panel__title" id="signin-title">
               {isLogin ? "Hello again!" : "Create your account."}
             </h1>
@@ -600,8 +662,8 @@ function App() {
               )}
 
               <div className="cta-slot">
-                <button className="cta" type="submit">
-                  {isLogin ? "Sign in" : "Create account"}
+                <button className="cta" type="submit" disabled={submitting}>
+                  {submitting ? "Please wait..." : isLogin ? "Sign in" : "Create account"}
                 </button>
               </div>
             </form>
@@ -655,6 +717,8 @@ function App() {
                 {isLogin ? "Create a free account" : "Sign in"}
               </button>
             </p>
+              </>
+            )}
           </section>
         </div>
 
