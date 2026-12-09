@@ -26,6 +26,22 @@ const BODYBUILDER_QUOTES = [
     initials: "RC",
     avatarClass: "avatar--c",
   },
+  {
+    quote:
+      '"The mentality of a bodybuilder isnt normal. Something has to be triggered inside you. You always want to push yourself beyond the limits."',
+    name: "Jay Cutler",
+    role: "4× Mr. Olympia",
+    initials: "JC",
+    avatarClass: "avatar--d",
+  },
+  {
+    quote:
+      '"The only competition is who you were yesterday."',
+    name: "David Laid",
+    role: "Best Physique Influencer",
+    initials: "DL",
+    avatarClass: "avatar--e",
+  },
 ];
 
 const PROVIDERS = ["Google", "Apple", "GitHub"];
