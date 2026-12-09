@@ -1,5 +1,4 @@
 from fastapi import APIRouter, Depends, Header, HTTPException, status
-from fastapi import APIRouter, Header, HTTPException, status
 
 from app.config import (
     ACCESS_TOKEN_EXPIRE_MINUTES,
@@ -73,17 +72,6 @@ def login(data: LoginRequest):
             else ACCESS_TOKEN_EXPIRE_MINUTES * 60
         ),
     }
-
-
-@router.get("/me")
-def get_me(user=Header(default=None)):
-    # This route is replaced below with the proper authorization dependency.
-    raise HTTPException(
-        status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="Please sign in to continue.",
-    )
-
-from fastapi import Depends
 
 @router.get("/me")
 def get_me(user=Depends(get_current_user)):
