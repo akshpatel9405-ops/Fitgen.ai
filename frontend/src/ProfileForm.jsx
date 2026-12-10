@@ -58,7 +58,7 @@ function Group({ label, children }) {
   );
 }
 
-export default function ProfileForm({ initial, onSave, onCancel }) {
+export default function ProfileForm({ initial, onSave, onCancel, onSkip }) {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState(initial ? { ...EMPTY, ...initial } : EMPTY);
   const [error, setError] = useState("");
@@ -210,9 +210,12 @@ export default function ProfileForm({ initial, onSave, onCancel }) {
         ) : onCancel ? (
           <button type="button" className="pf-btn pf-btn--ghost" onClick={onCancel}>Cancel</button>
         ) : <span />}
-        <button type="submit" className="pf-btn" disabled={saving}>
-          {saving ? "Saving..." : step < STEPS.length - 1 ? "Continue" : "Save and see my targets"}
-        </button>
+        <div className="pf-actions__end">
+          {onSkip && <button type="button" className="pf-btn pf-btn--ghost" onClick={onSkip}>Skip for now</button>}
+          <button type="submit" className="pf-btn" disabled={saving}>
+            {saving ? "Saving..." : step < STEPS.length - 1 ? "Continue" : "Save and see my targets"}
+          </button>
+        </div>
       </div>
     </form>
   );

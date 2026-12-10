@@ -777,10 +777,21 @@
   color: var(--muted);
 }
 
+.auth-home-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: calc(14 * var(--u));
+  line-height: calc(20 * var(--u));
+  cursor: pointer;
+}
+
 @media (hover: hover) {
   .auth__foot a:hover {
     color: var(--ink);
   }
+  .auth-home-link:hover { color: var(--ink); }
 }
 
 @media (pointer: coarse) {
@@ -788,6 +799,54 @@
     font-size: max(16px, calc(14 * var(--u)));
   }
 }
+
+/* FitGenAI homepage palette, scoped to the existing sign-in/sign-up screen. */
+.shell {
+  --home-lime: #d9f52a;
+  --ink: #111111;
+  --muted: #62635f;
+  --icon: #555650;
+  --line: #deded9;
+  --paper: #ffffff;
+  --on-ink: #ffffff;
+  --hero-title: #f4f4f1;
+  --hero-copy: rgba(255, 255, 255, .78);
+  --hero-faint: rgba(255, 255, 255, .65);
+  --hero-rule: rgba(217, 245, 42, .45);
+  --logo-ink: #d9f52a;
+  --glass-bg: rgba(16, 16, 16, .74);
+  --glass-border: rgba(217, 245, 42, .2);
+}
+
+.shell .brand {
+  background-color: #111111;
+  background-image:
+    linear-gradient(180deg, rgba(17, 17, 17, .84), rgba(17, 17, 17, .94)),
+    var(--brand-img);
+}
+.shell .brand::before {
+  background: radial-gradient(closest-side, rgba(217, 245, 42, .18), transparent 70%);
+}
+.shell .brand::after {
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .09), transparent 70%);
+}
+.shell .logo__mark {
+  background: #030712;
+  border: calc(1 * var(--u)) solid rgba(217, 245, 42, .38);
+}
+.shell .logo__mark svg { stroke: #ffffff; }
+.shell .passkey { background: #111111; color: #ffffff; }
+.shell .passkey:hover,.shell .cta:hover { background: #30302d; }
+.shell .pill { background: #d9f52a; color: #111111; }
+.shell .input:focus-visible { border-color: #9bb800; box-shadow: var(--shadow-xs), 0 0 0 calc(3 * var(--u)) rgba(217, 245, 42, .3); }
+.shell .reveal:focus-visible,.shell .passkey:focus-visible,.shell .cta:focus-visible,.shell .provider:focus-visible { outline-color: #9bb800; }
+.shell .check input:checked + .check__box { background: #d9f52a; border-color: #d9f52a; color: #111111; }
+.shell .cta { background: #d9f52a; color: #111111; }
+.shell .cta:hover { background: #c8e521; }
+.shell .provider:hover { background: #f8faef; }
+.shell .status-note { background: #f3f8db; color: #24251f; }
+.shell .auth-home-link:hover,.shell .link-strong:hover,.shell .switch button:hover { color: #718900; }
+.shell .auth__foot a:hover { color: #718900; }
 
 @media (max-width: 739.98px) {
   :root {

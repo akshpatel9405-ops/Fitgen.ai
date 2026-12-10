@@ -58,6 +58,8 @@
 .pf-input:focus-visible { border-color: #a3a3a3; box-shadow: var(--shadow-xs), 0 0 0 3px rgba(163, 163, 163, .35); }
 
 .pf-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.pf-actions__end { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+.pf-setup-paused .pf-sub { max-width: 560px; }
 .pf-btn {
   height: 42px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 8px;
   background: var(--ink); color: var(--on-ink); font-size: 14px; font-weight: 500; cursor: pointer;

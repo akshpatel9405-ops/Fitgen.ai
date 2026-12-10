@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import { api, tokenStore } from "./api";
 import Home from "./Home";
+import Landing from "./Landing";
 
 const BODYBUILDER_QUOTES = [
   {
@@ -61,6 +62,9 @@ function App() {
   // Set when the user opens the emailed link:  http://localhost:5173/?reset=TOKEN
   const [resetToken, setResetToken] = useState(
     () => new URLSearchParams(window.location.search).get("reset") || ""
+  );
+  const [showLanding, setShowLanding] = useState(
+    () => !tokenStore.get() && !new URLSearchParams(window.location.search).get("reset")
   );
 
   const leaveResetMode = () => {
@@ -340,6 +344,7 @@ function App() {
   const handleSignOut = () => {
     api.logout();
     setUser(null);
+    setShowLanding(false);
     setPassword("");
     setStatusMessage("");
     setIsLogin(true);
@@ -350,12 +355,22 @@ function App() {
     return <Home user={user} onLogout={handleSignOut} />;
   }
 
+  if (showLanding && !resetToken) {
+    return <Landing onGetInTouch={() => {
+      setIsLogin(true);
+      setStatusMessage("");
+      setShowLanding(false);
+      document.title = "Sign in · FitGenAI";
+      window.scrollTo(0, 0);
+    }} />;
+  }
+
   return (
     <div className="shell">
       {/* ============================ BRAND PANEL ============================ */}
       <aside className="brand" aria-label="About FitGenAI">
         <div className="brand__inset brand__top">
-          <a className="logo" href="#top" aria-label="FitGenAI home">
+          <a className="logo" href="#home" aria-label="FitGenAI home" onClick={(event) => { event.preventDefault(); setShowLanding(true); }}>
             <span className="logo__mark" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="#030712" strokeWidth="2.2" strokeLinecap="round">
                 <path d="M6 7v10M18 7v10M3.5 9.5v5M20.5 9.5v5M6 12h12" />
@@ -813,7 +828,8 @@ function App() {
           </section>
         </div>
 
-        <nav className="auth__foot" aria-label="Legal">
+        <nav className="auth__foot" aria-label="Legal and home navigation">
+          <button className="auth-home-link" type="button" onClick={() => setShowLanding(true)}>Back to homepage</button>
           <a href="#terms">Terms</a>
           <a href="#privacy">Privacy</a>
           <a href="#support">Support</a>

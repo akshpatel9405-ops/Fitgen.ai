@@ -23,6 +23,14 @@ export default function Home({ user, onLogout }) {
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
   const [loadError, setLoadError] = useState("");
+  const setupSkipKey = `fitgenai_profile_setup_skipped_${user.id}`;
+  const [setupSkipped, setSetupSkipped] = useState(() => {
+    try {
+      return window.localStorage.getItem(setupSkipKey) === "true";
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     api
@@ -39,6 +47,21 @@ export default function Home({ user, onLogout }) {
     const saved = await api.saveProfile(profile);
     setData(saved);
     setEditing(false);
+    setSetupSkipped(false);
+    try {
+      window.localStorage.removeItem(setupSkipKey);
+    } catch {
+      // Saving the profile on the server is the source of truth.
+    }
+  };
+
+  const skipSetup = () => {
+    setSetupSkipped(true);
+    try {
+      window.localStorage.setItem(setupSkipKey, "true");
+    } catch {
+      // The user can still continue for this session if storage is unavailable.
+    }
   };
 
   const needsSetup = !loading && !loadError && !data?.profile;
@@ -59,7 +82,17 @@ export default function Home({ user, onLogout }) {
         {loading && <p className="pf-sub">Loading...</p>}
         {loadError && <div className="pf-error" role="alert">{loadError}</div>}
 
-        {needsSetup && <ProfileForm onSave={handleSave} />}
+        {needsSetup && !setupSkipped && <ProfileForm onSave={handleSave} onSkip={skipSetup} />}
+
+        {needsSetup && setupSkipped && (
+          <section className="pf-card pf-setup-paused" aria-labelledby="setup-paused-title">
+            <h1 className="pf-title" id="setup-paused-title">Welcome to FitGenAI, {user.full_name.split(" ")[0]}</h1>
+            <p className="pf-sub">Your profile is not set up yet, so personalized targets are on hold. You can finish setup whenever you’re ready.</p>
+            <button type="button" className="pf-btn" onClick={() => setSetupSkipped(false)}>
+              Complete profile setup
+            </button>
+          </section>
+        )}
 
         {!loading && data?.profile && editing && (
           <ProfileForm initial={data.profile} onSave={handleSave} onCancel={() => setEditing(false)} />
