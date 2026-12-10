@@ -1,4 +1,6 @@
 
+import hashlib
+import secrets
 from datetime import datetime, timedelta, timezone
 
 import bcrypt
@@ -9,13 +11,19 @@ from app.config import (
     ACCESS_TOKEN_EXPIRE_MINUTES,
     JWT_ALGORITHM,
     JWT_SECRET_KEY,
+    FRONTEND_URL,
+    PASSWORD_RESET_EXPIRE_MINUTES,
     REMEMBER_ME_EXPIRE_DAYS,
 )
 from app.database import (
+    complete_password_reset,
+    create_password_reset,
     create_user,
+    get_password_reset,
     get_user_by_email,
     get_user_by_id,
 )
+from app.services.email_service import send_password_reset_email
 
 
 def normalize_email(email: str) -> str:
@@ -158,3 +166,41 @@ def public_user(user):
         "email": user["email"],
         "created_at": user["created_at"],
     }
+
+
+def _hash_token(token: str) -> str:
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+def request_password_reset(email: str) -> None:
+    """Always returns silently so nobody can discover which emails exist."""
+    user = get_user_by_email(normalize_email(email))
+    if not user:
+        return
+
+    token = secrets.token_urlsafe(32)
+    expires = datetime.now(timezone.utc) + timedelta(
+        minutes=PASSWORD_RESET_EXPIRE_MINUTES
+    )
+    create_password_reset(user["id"], _hash_token(token), expires.isoformat())
+
+    link = f"{FRONTEND_URL}/?reset={token}"
+    send_password_reset_email(user["email"], user["full_name"], link)
+
+
+def reset_password(token: str, new_password: str) -> None:
+    invalid = HTTPException(
+        status_code=status.HTTP_400_BAD_REQUEST,
+        detail="This reset link is invalid or has expired. Please request a new one.",
+    )
+
+    record = get_password_reset(_hash_token(token))
+    if not record or record["used"]:
+        raise invalid
+
+    if datetime.fromisoformat(record["expires_at"]) < datetime.now(timezone.utc):
+        raise invalid
+
+    complete_password_reset(
+        record["id"], record["user_id"], hash_password(new_password)
+    )

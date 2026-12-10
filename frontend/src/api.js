@@ -59,6 +59,12 @@ export const api = {
     return data.user;
   },
 
+  forgotPassword: (email) =>
+    request("/auth/forgot-password", { method: "POST", body: { email } }),
+
+  resetPassword: (token, password) =>
+    request("/auth/reset-password", { method: "POST", body: { token, password } }),
+
   me: () => request("/auth/me", { auth: true }).then((d) => d.user),
 
   logout: () => tokenStore.clear(),

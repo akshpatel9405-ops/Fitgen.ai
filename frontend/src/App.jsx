@@ -57,6 +57,31 @@ function App() {
   const [statusMessage, setStatusMessage] = useState("");
   const [user, setUser] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  // Set when the user opens the emailed link:  http://localhost:5173/?reset=TOKEN
+  const [resetToken, setResetToken] = useState(
+    () => new URLSearchParams(window.location.search).get("reset") || ""
+  );
+
+  const leaveResetMode = () => {
+    window.history.replaceState({}, "", window.location.pathname);
+    setResetToken("");
+    setPassword("");
+    setIsLogin(true);
+  };
+
+  const handleForgotPassword = async () => {
+    if (!email.trim()) {
+      setStatusMessage("Enter your email address above first.");
+      return;
+    }
+    setStatusMessage("Sending reset link...");
+    try {
+      const data = await api.forgotPassword(email.trim());
+      setStatusMessage(data.message);
+    } catch (err) {
+      setStatusMessage(err.message);
+    }
+  };
 
   // Restore the session on page load (only if a token is saved)
   useEffect(() => {
@@ -260,6 +285,25 @@ function App() {
     event.preventDefault();
     if (submitting) return;
 
+    // Choosing a new password after opening the emailed link
+    if (resetToken) {
+      if (password.length < 8) {
+        setStatusMessage("Password must be at least 8 characters.");
+        return;
+      }
+      setSubmitting(true);
+      try {
+        const data = await api.resetPassword(resetToken, password);
+        leaveResetMode();
+        setStatusMessage(data.message);
+      } catch (err) {
+        setStatusMessage(err.message);
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
+
     if (!email.trim() || !password) {
       setStatusMessage("Please enter your email and password.");
       return;
@@ -435,6 +479,65 @@ function App() {
                     Sign out
                   </button>
                 </div>
+              </>
+            ) : resetToken ? (
+              <>
+                <h1 className="panel__title" id="signin-title">
+                  Choose a new password.
+                </h1>
+                <p className="panel__sub">Pick something at least 8 characters long.</p>
+
+                <form className="form" onSubmit={handleSubmit} noValidate>
+                  <div className="field">
+                    <label className="label" htmlFor="password">
+                      New password
+                    </label>
+                    <div className="control">
+                      <input
+                        className="input"
+                        style={{ paddingLeft: "10px" }}
+                        id="password"
+                        name="password"
+                        type={showPassword ? "text" : "password"}
+                        autoComplete="new-password"
+                        placeholder="Enter a new password"
+                        minLength={8}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div className="row">
+                    <label className="check">
+                      <input
+                        type="checkbox"
+                        checked={showPassword}
+                        onChange={(e) => setShowPassword(e.target.checked)}
+                      />
+                      <span className="check__box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                      </span>
+                      <span className="check__text">Show password</span>
+                    </label>
+                    <button className="link-strong" type="button" onClick={leaveResetMode}>
+                      Back to sign in
+                    </button>
+                  </div>
+                  <div className="cta-slot">
+                    <button className="cta" type="submit" disabled={submitting}>
+                      {submitting ? "Please wait..." : "Update password"}
+                    </button>
+                  </div>
+                </form>
+
+                {statusMessage && (
+                  <div className="status-note" role="status" aria-live="polite">
+                    {statusMessage}
+                  </div>
+                )}
               </>
             ) : (
               <>
@@ -648,13 +751,7 @@ function App() {
                   <button
                     className="link-strong"
                     type="button"
-                    onClick={() =>
-                      setStatusMessage(
-                        email.trim()
-                          ? `Password reset queued for ${email.trim()}.`
-                          : "Enter your email address above first."
-                      )
-                    }
+                    onClick={handleForgotPassword}
                   >
                     Forgot password?
                   </button>

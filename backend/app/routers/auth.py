@@ -1,13 +1,20 @@
 from fastapi import APIRouter, Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
-from app.schemas.user import RegisterRequest, LoginRequest
+from app.schemas.user import (
+    ForgotPasswordRequest,
+    LoginRequest,
+    RegisterRequest,
+    ResetPasswordRequest,
+)
 from app.services.auth_service import (
     register_user,
     authenticate_user,
     create_access_token,
     get_user_from_token,
     public_user,
+    request_password_reset,
+    reset_password,
 )
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -49,3 +56,15 @@ def get_me(
 ):
     user = get_user_from_token(credentials.credentials)
     return {"user": public_user(user)}
+
+
+@router.post("/forgot-password")
+def forgot_password(payload: ForgotPasswordRequest):
+    request_password_reset(str(payload.email))
+    return {"message": "If that email is registered, a reset link has been sent."}
+
+
+@router.post("/reset-password")
+def reset_password_route(payload: ResetPasswordRequest):
+    reset_password(payload.token, payload.password)
+    return {"message": "Your password has been updated. You can now sign in."}

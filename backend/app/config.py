@@ -23,3 +23,15 @@ FRONTEND_URLS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
+
+# Where the reset link in the email points to (your React app)
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
+PASSWORD_RESET_EXPIRE_MINUTES = 15
+
+# Email (SMTP). If SMTP_HOST is empty, the reset link is printed in the
+# backend terminal instead of being emailed (good for local testing).
+SMTP_HOST = os.getenv("SMTP_HOST", "")
+SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+SMTP_USER = os.getenv("SMTP_USER", "")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+SMTP_FROM = os.getenv("SMTP_FROM", "FitGenAI <no-reply@fitgenai.local>")
