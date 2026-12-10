@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import FRONTEND_URLS
 from app.database import init_db
 from app.routers.auth import router as auth_router
+from app.routers.profile import router as profile_router
 
 
 @asynccontextmanager
@@ -31,6 +32,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(profile_router)
 
 
 @app.get("/")

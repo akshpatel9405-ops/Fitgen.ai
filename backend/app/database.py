@@ -1,4 +1,5 @@
 
+import json
 import sqlite3
 
 from app.config import DATABASE_PATH
@@ -33,6 +34,26 @@ def init_db():
                 token_hash TEXT NOT NULL UNIQUE,
                 expires_at TEXT NOT NULL,
                 used INTEGER NOT NULL DEFAULT 0,
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+            )
+            """
+        )
+
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS profiles (
+                user_id INTEGER PRIMARY KEY,
+                age INTEGER NOT NULL,
+                gender TEXT NOT NULL,
+                height_cm REAL NOT NULL,
+                weight_kg REAL NOT NULL,
+                goal TEXT NOT NULL,
+                experience TEXT NOT NULL,
+                activity_level TEXT NOT NULL,
+                equipment TEXT NOT NULL,
+                diet_type TEXT NOT NULL,
+                injuries TEXT NOT NULL,
+                updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
             )
             """
@@ -115,5 +136,60 @@ def complete_password_reset(reset_id: int, user_id: int, password_hash: str):
         )
         connection.execute(
             "UPDATE password_resets SET used = 1 WHERE user_id = ?", (user_id,)
+        )
+        connection.commit()
+
+
+def get_profile(user_id: int):
+    with get_connection() as connection:
+        row = connection.execute(
+            "SELECT * FROM profiles WHERE user_id = ?", (user_id,)
+        ).fetchone()
+
+    if not row:
+        return None
+
+    profile = dict(row)
+    profile.pop("user_id")
+    profile["equipment"] = json.loads(profile["equipment"])
+    profile["injuries"] = json.loads(profile["injuries"])
+    return profile
+
+
+def save_profile(user_id: int, data: dict):
+    with get_connection() as connection:
+        connection.execute(
+            """
+            INSERT INTO profiles (
+                user_id, age, gender, height_cm, weight_kg, goal, experience,
+                activity_level, equipment, diet_type, injuries
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(user_id) DO UPDATE SET
+                age = excluded.age,
+                gender = excluded.gender,
+                height_cm = excluded.height_cm,
+                weight_kg = excluded.weight_kg,
+                goal = excluded.goal,
+                experience = excluded.experience,
+                activity_level = excluded.activity_level,
+                equipment = excluded.equipment,
+                diet_type = excluded.diet_type,
+                injuries = excluded.injuries,
+                updated_at = CURRENT_TIMESTAMP
+            """,
+            (
+                user_id,
+                data["age"],
+                data["gender"],
+                data["height_cm"],
+                data["weight_kg"],
+                data["goal"],
+                data["experience"],
+                data["activity_level"],
+                json.dumps(data["equipment"]),
+                data["diet_type"],
+                json.dumps(data["injuries"]),
+            ),
         )
         connection.commit()

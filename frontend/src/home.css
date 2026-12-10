@@ -1,0 +1,102 @@
+/* Signed-in screens: profile setup and dashboard. Uses the variables from index.css */
+.pf-page { min-height: 100vh; min-height: 100dvh; background: #f7f7f8; color: var(--ink); }
+
+.pf-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 24px; background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.pf-top__right { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.pf-top__user { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-logo { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.pf-logo__mark { width: 34px; height: 34px; border-radius: 10px; background: var(--ink); display: grid; place-items: center; }
+.pf-logo__mark svg { width: 19px; height: 19px; stroke: #fff; }
+
+.pf-main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+
+.pf-card, .pf-panel, .pf-target {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-xs);
+}
+.pf-card { padding: 28px; }
+
+.pf-title { margin: 0; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.022em; }
+.pf-sub { margin: 6px 0 22px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+
+/* progress steps */
+.pf-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 22px; }
+.pf-step__bar { display: block; height: 4px; border-radius: 4px; background: var(--line); }
+.pf-step.is-done .pf-step__bar { background: var(--ink); }
+.pf-step__name { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.pf-step.is-done .pf-step__name { color: var(--ink); }
+
+.pf-group { margin-top: 20px; }
+.pf-group__label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--ink); }
+
+.pf-choices { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 10px; }
+.pf-choice {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--paper); cursor: pointer; transition: border-color .15s, background-color .15s;
+}
+.pf-choice__label { font-size: 15px; font-weight: 500; }
+.pf-choice__hint { font-size: 12.5px; color: var(--muted); }
+.pf-choice.is-on { border-color: var(--ink); background: #f3f4f6; box-shadow: 0 0 0 1px var(--ink); }
+@media (hover: hover) { .pf-choice:hover { border-color: #a3a3a3; } }
+
+.pf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-chip {
+  padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper);
+  font-size: 14px; cursor: pointer; transition: border-color .15s, background-color .15s, color .15s;
+}
+.pf-chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+
+.pf-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.pf-field { display: block; }
+.pf-input {
+  width: 100%; height: 42px; padding: 0 12px; font-size: 15px; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-xs); outline: none;
+}
+.pf-input:focus-visible { border-color: #a3a3a3; box-shadow: var(--shadow-xs), 0 0 0 3px rgba(163, 163, 163, .35); }
+
+.pf-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.pf-btn {
+  height: 42px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 8px;
+  background: var(--ink); color: var(--on-ink); font-size: 14px; font-weight: 500; cursor: pointer;
+}
+.pf-btn:disabled { opacity: .6; cursor: default; }
+.pf-btn--ghost { background: var(--paper); color: var(--ink); border-color: var(--line); }
+.pf-btn--small { height: 34px; padding: 0 14px; }
+@media (hover: hover) { .pf-btn:not(:disabled):hover { background: #111827; } .pf-btn--ghost:not(:disabled):hover { background: #f9fafb; } }
+.pf-btn:focus-visible, .pf-choice:focus-visible, .pf-chip:focus-visible, .pf-link:focus-visible { outline: 2px solid #9ca3af; outline-offset: 2px; }
+
+.pf-error { margin-top: 18px; padding: 10px 12px; border-radius: 8px; background: #fef2f2; color: #991b1b; font-size: 14px; }
+.pf-note { margin-top: 14px; padding: 10px 12px; border-radius: 8px; background: #f3f4f6; font-size: 14px; line-height: 1.45; }
+.pf-disclaimer { margin: 22px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* dashboard */
+.pf-targets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pf-target { display: flex; flex-direction: column; padding: 18px; }
+.pf-target__label { font-size: 14px; color: var(--muted); }
+.pf-target__value { margin-top: 6px; font-size: 38px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
+.pf-target__unit { margin-top: 2px; font-size: 13px; color: var(--muted); }
+
+.pf-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; align-items: start; }
+.pf-panel { padding: 20px; }
+.pf-panel__head { display: flex; align-items: center; justify-content: space-between; }
+.pf-panel__title { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+.pf-panel__head .pf-panel__title { margin-bottom: 12px; }
+.pf-link { background: none; border: 0; padding: 0 0 12px; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.pf-dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; font-size: 14px; }
+.pf-dl dt { color: var(--muted); }
+.pf-dl dd { margin: 0; text-align: right; font-weight: 500; }
+
+@media (max-width: 640px) {
+  .pf-top { padding: 12px 16px; }
+  .pf-top__user { display: none; }
+  .pf-main { padding: 20px 16px 40px; }
+  .pf-card { padding: 20px; }
+  .pf-title { font-size: 26px; }
+  .pf-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-choices[style*="--cols: 3"] { grid-template-columns: 1fr; }
+  .pf-grid3 { grid-template-columns: 1fr; }
+  .pf-targets, .pf-panels { grid-template-columns: 1fr; }
+}

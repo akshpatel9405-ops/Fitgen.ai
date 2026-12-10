@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import { api, tokenStore } from "./api";
+import Home from "./Home";
 
 const BODYBUILDER_QUOTES = [
   {
@@ -344,6 +345,11 @@ function App() {
     setIsLogin(true);
   };
 
+  // Signed in: show profile setup / dashboard instead of the login screen
+  if (user) {
+    return <Home user={user} onLogout={handleSignOut} />;
+  }
+
   return (
     <div className="shell">
       {/* ============================ BRAND PANEL ============================ */}
@@ -468,19 +474,7 @@ function App() {
       <main className="auth" id="top">
         <div className="auth__main">
           <section className="panel" aria-labelledby="signin-title">
-            {user ? (
-              <>
-                <h1 className="panel__title" id="signin-title">
-                  Welcome, {user.full_name.split(" ")[0]}!
-                </h1>
-                <p className="panel__sub">You're signed in as {user.email}.</p>
-                <div className="cta-slot">
-                  <button className="cta" type="button" onClick={handleSignOut}>
-                    Sign out
-                  </button>
-                </div>
-              </>
-            ) : resetToken ? (
+            {resetToken ? (
               <>
                 <h1 className="panel__title" id="signin-title">
                   Choose a new password.

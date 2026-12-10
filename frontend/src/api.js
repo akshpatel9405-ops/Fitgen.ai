@@ -65,6 +65,11 @@ export const api = {
   resetPassword: (token, password) =>
     request("/auth/reset-password", { method: "POST", body: { token, password } }),
 
+  getProfile: () => request("/profile", { auth: true }),
+
+  saveProfile: (profile) =>
+    request("/profile", { method: "PUT", body: profile, auth: true }),
+
   me: () => request("/auth/me", { auth: true }).then((d) => d.user),
 
   logout: () => tokenStore.clear(),
