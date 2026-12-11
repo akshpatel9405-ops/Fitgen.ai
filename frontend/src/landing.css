@@ -188,9 +188,24 @@
 .fitgen-article-card__photo img { width:100%; height:100%; display:block; object-fit:cover; filter:saturate(.82); transition:filter .35s,transform .55s; }
 .fitgen-article-card:hover .fitgen-article-card__photo img { filter:saturate(1); transform:scale(1.04); }
 .fitgen-article-card__photo>span { position:absolute; z-index:1; top:14px; left:14px; max-width:calc(100% - 28px); padding:9px 13px; background:#fff; color:#202020; font-size:10px; font-weight:800; letter-spacing:.04em; }
-.fitgen-article-card__photo>b { position:absolute; z-index:1; right:15px; bottom:15px; min-height:44px; padding:0 16px; display:flex; align-items:center; gap:12px; background:var(--fg-lime); color:#111; font-size:10px; font-weight:800; letter-spacing:.09em; }
-.fitgen-article-card__photo>b svg { width:15px; height:15px; }
+.fitgen-article-card__photo>button { position:absolute; z-index:1; right:15px; bottom:15px; min-height:44px; padding:0 16px; display:flex; align-items:center; gap:12px; border:0; background:var(--fg-lime); color:#111; font-family:inherit; font-size:10px; font-weight:800; line-height:1; letter-spacing:.09em; cursor:pointer; transition:background .2s,transform .2s; }
+.fitgen-article-card__photo>button:hover { background:#fff; transform:translateY(-2px); }
+.fitgen-article-card__photo>button svg { width:15px; height:15px; }
 .fitgen-article-card h3 { min-height:54px; margin:18px 0 0; font-family:Impact,"Arial Narrow",sans-serif; font-size:clamp(20px,2vw,25px); line-height:1.12; text-transform:uppercase; }
+.fitgen-article-dialog { position:fixed; z-index:1000; inset:0; display:grid; place-items:center; padding:28px; overflow-y:auto; background:#000b; backdrop-filter:blur(5px); animation:fitgen-dialog-in .2s ease both; }
+.fitgen-article-dialog__panel { width:min(100%,900px); max-height:min(88vh,900px); position:relative; overflow:auto; padding:clamp(28px,5vw,64px); border-top:7px solid var(--fg-lime); background:#f3f3ef; color:#111; box-shadow:0 22px 70px #0008; }
+.fitgen-article-dialog__close { position:absolute; top:16px; right:20px; width:42px; height:42px; border:0; background:#111; color:#fff; font:400 32px/1 Arial,sans-serif; cursor:pointer; }
+.fitgen-article-dialog__panel>.fitgen-kicker { margin:0 52px 18px 0; color:#545650; font-size:10px; font-weight:800; letter-spacing:.12em; }
+.fitgen-article-dialog__panel h2 { max-width:760px; margin:0; font-family:Impact,"Arial Narrow",sans-serif; font-size:clamp(38px,6vw,68px); line-height:.98; text-transform:uppercase; }
+.fitgen-article-dialog__intro { max-width:720px; margin:20px 0 34px; color:#4e504c; font-size:17px; line-height:1.7; }
+.fitgen-article-dialog__sections { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 38px; }
+.fitgen-article-dialog__sections section { padding-top:18px; border-top:1px solid #d2d3cd; }
+.fitgen-article-dialog__sections h3 { margin:0 0 9px; font-family:Impact,"Arial Narrow",sans-serif; font-size:22px; text-transform:uppercase; }
+.fitgen-article-dialog__sections p { margin:0; color:#52544f; font-size:14px; line-height:1.7; }
+.fitgen-article-dialog__takeaway { margin:30px 0 22px; padding:18px 20px; display:grid; gap:8px; border-left:4px solid var(--fg-lime); background:#e7e8e1; color:#343530; font-size:14px; line-height:1.6; }
+.fitgen-article-dialog__takeaway strong { color:#111; font-size:10px; letter-spacing:.12em; }
+.fitgen-article-dialog__back { min-height:48px; padding:0 18px; display:flex; align-items:center; gap:14px; border:0; background:#111; color:#fff; font-size:10px; font-weight:800; letter-spacing:.1em; cursor:pointer; }
+.fitgen-article-dialog__back svg { width:17px; height:17px; transform:rotate(180deg); }
 .fitgen-review { min-height:610px; position:relative; margin:-16px 0 0; padding:154px 104px 82px; display:grid; place-items:center; overflow:hidden; background:#111; color:#fff; }
 .fitgen-review__mark { position:absolute; z-index:2; top:-20px; left:50%; display:flex; gap:12px; transform:translateX(-50%); }
 .fitgen-review__mark i { display:block; width:60px; height:123px; background:var(--fg-lime); }
@@ -400,10 +415,21 @@
   .fitgen-footer { padding:22px 19px; flex-wrap:wrap; }
   .fitgen-footer>span { order:3; width:100%; }
 }
+@media(max-width:720px) {
+  .fitgen-article-dialog { padding:12px; }
+  .fitgen-article-dialog__panel { max-height:92vh; padding:58px 22px 24px; }
+  .fitgen-article-dialog__close { top:10px; right:10px; }
+  .fitgen-article-dialog__panel h2 { font-size:clamp(36px,10vw,54px); }
+  .fitgen-article-dialog__intro { margin:15px 0 25px; font-size:14px; }
+  .fitgen-article-dialog__sections { grid-template-columns:1fr; gap:19px; }
+  .fitgen-article-dialog__sections h3 { font-size:20px; }
+  .fitgen-article-dialog__sections p { font-size:13px; }
+}
 @keyframes fitgen-rise { from { opacity:0; transform:translateY(17px); } to { opacity:1; transform:translateY(0); } }
 @keyframes fitgen-cross { from { transform:rotate(-5deg) scale(.96); } to { transform:rotate(8deg) scale(1.02); } }
 @keyframes fitgen-trainer-in { from { opacity:0; transform:translate(-50%,-47%) scale(.97); } to { opacity:1; transform:translate(-50%,-50%) scale(1); } }
 @keyframes fitgen-articles-scroll { to { transform:translateX(-50%); } }
+@keyframes fitgen-dialog-in { from { opacity:0; } to { opacity:1; } }
 @keyframes fitgen-review-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 @media(prefers-reduced-motion:reduce) { .fitgen-home *,.fitgen-home *::before,.fitgen-home *::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; animation-iteration-count:1!important; } }
 

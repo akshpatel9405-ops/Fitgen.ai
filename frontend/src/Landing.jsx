@@ -74,12 +74,12 @@ const trainers = [
 ];
 
 const fitnessArticles = [
-  { category: "FLEXIBILITY TRAINING", title: "Mobility restoration and deep flexibility", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=85" },
-  { category: "MUSCLE BUILDING", title: "Skinny to muscle blueprint for beginners", image: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=900&q=85" },
-  { category: "BODYBUILDING", title: "Building an elite physique from scratch", image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85" },
-  { category: "ELITE BODYBUILDING", title: "90-day full body transformation", image: "https://images.unsplash.com/photo-1533560904424-a0c61dc306fc?auto=format&fit=crop&w=900&q=85" },
-  { category: "ADVANCED CARDIO TRAINING", title: "Cardio endurance and stamina boost", image: "https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?auto=format&fit=crop&w=900&q=85" },
-  { category: "BOXING TRAINING", title: "Striking precision and boxing fundamentals", image: "https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&w=900&q=85" },
+  { category: "FLEXIBILITY TRAINING", title: "Mobility restoration and deep flexibility", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=85", intro: "A practical guide to moving with more freedom, reducing stiffness, and building flexibility you can use in training and daily life.", sections: [{ heading: "Start with the joints you use", text: "Spend a few minutes moving the hips, ankles, shoulders, and upper back through comfortable ranges before you load them. Controlled circles, leg swings, and thoracic rotations are simple ways to prepare." }, { heading: "Build range gradually", text: "Use steady stretches after training or in a separate mobility session. Ease into each position, breathe normally, and stop before sharp pain. Small, consistent sessions usually work better than forcing a deep stretch once in a while." }, { heading: "Make it part of your routine", text: "Pair a short mobility sequence with a regular habit, such as your warm-up or evening wind-down. If a movement causes pain or you have an injury, ask a qualified coach or health professional for guidance." }], takeaway: "Move slowly, stay within a comfortable range, and repeat your mobility work consistently." },
+  { category: "MUSCLE BUILDING", title: "Skinny to muscle blueprint for beginners", image: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=900&q=85", intro: "A beginner-friendly framework for gaining strength and muscle with patient training, enough food, and measurable progress.", sections: [{ heading: "Learn the basic patterns", text: "Build your plan around a squat, hinge, push, pull, and carry. Start with weights you can control, use a repeatable range of motion, and ask a coach to check your technique." }, { heading: "Progress in small steps", text: "Record your sets, reps, and load. When you can complete the top of your target rep range with steady form, increase the weight a little or add a rep. Avoid changing everything at once." }, { heading: "Support training with recovery", text: "Eat regular balanced meals with a protein source, carbohydrates, and a variety of foods. Sleep and rest days matter too. Body changes take time, so focus on a sustainable routine instead of quick fixes." }], takeaway: "Consistency, good form, gradual progression, and recovery form a strong foundation for beginners." },
+  { category: "BODYBUILDING", title: "Building an elite physique from scratch", image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85", intro: "A long-term approach to physique training that combines balanced programming, sound technique, and recovery.", sections: [{ heading: "Train the whole body", text: "Choose exercises that cover the major muscle groups and movement patterns. A full-body routine or a simple upper/lower split can both work; pick a schedule you can follow consistently." }, { heading: "Make quality reps count", text: "Use a controlled pace and a comfortable range of motion. Most working sets should feel challenging while leaving enough control to keep technique steady. Add volume or load gradually rather than chasing fatigue every session." }, { heading: "Review and adjust", text: "Keep a training log and review it every few weeks. If performance, motivation, or recovery is slipping, reduce workload or take more rest. There is no single ideal physique standard—set goals that are personal and healthy for you." }], takeaway: "Build your process first: balanced training, patient progression, and recovery." },
+  { category: "ELITE BODYBUILDING", title: "90-day full body transformation", image: "https://images.unsplash.com/photo-1533560904424-a0c61dc306fc?auto=format&fit=crop&w=900&q=85", intro: "Use a 90-day block to establish habits and track strength, energy, and consistency. A three-month plan is a useful checkpoint, not a promise of a particular body change.", sections: [{ heading: "Weeks 1–4: set your baseline", text: "Choose a manageable weekly schedule, learn your exercises, and record your starting weights and reps. Keep sessions repeatable and leave room to recover." }, { heading: "Weeks 5–8: progress steadily", text: "Continue the same core movements and make small increases when your form is solid. Track attendance and how you feel, not just scale weight." }, { heading: "Weeks 9–12: review the work", text: "Compare your training log with your baseline. Celebrate improvements in strength or consistency and choose one or two adjustments for the next training block. Avoid crash diets or excessive exercise." }], takeaway: "Use the 90 days to create a healthy routine you can keep beyond the challenge." },
+  { category: "ADVANCED CARDIO TRAINING", title: "Cardio endurance and stamina boost", image: "https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?auto=format&fit=crop&w=900&q=85", intro: "Improve aerobic fitness with a mix of comfortable steady sessions and carefully paced faster efforts.", sections: [{ heading: "Build an easy base", text: "Begin with a pace where you can speak in short sentences. Walking, cycling, rowing, or an elliptical session all count. Add time gradually as your fitness and recovery allow." }, { heading: "Add intervals with care", text: "After a warm-up, alternate brief quicker efforts with easier recovery periods. Keep the hard portions controlled rather than all-out, and limit interval sessions so you can recover between them." }, { heading: "Track more than speed", text: "Notice how long you can move comfortably, how quickly breathing settles, and whether the same route or workout feels easier. Rest, hydration, and a gradual build help keep the plan sustainable." }], takeaway: "Most cardio should feel manageable; use faster intervals sparingly and recover well." },
+  { category: "BOXING TRAINING", title: "Striking precision and boxing fundamentals", image: "https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&w=900&q=85", intro: "Learn the basics of stance, balance, and straight punches before adding speed or power. A coach can help you practice safely and refine technique.", sections: [{ heading: "Find a stable stance", text: "Stand balanced with knees soft and feet comfortably apart. Keep your hands up, shoulders relaxed, and chin protected. The exact stance can vary with your lead side and coaching style." }, { heading: "Practice clean punches", text: "Work on the jab and cross at low intensity. Turn through the hips and feet without locking the elbows, then return your hands to guard. Shadowboxing is a useful way to rehearse movement without impact." }, { heading: "Use equipment responsibly", text: "Wrap hands correctly and wear gloves when hitting a bag. Start with short rounds and focus on accuracy. Avoid sparring without qualified supervision and appropriate protective gear." }], takeaway: "Balance and control come before power; train with qualified supervision for contact work." },
 ];
 
 const memberReviews = [
@@ -112,7 +112,15 @@ export default function Landing({ onGetInTouch }) {
   const [activeTrainer, setActiveTrainer] = useState(4);
   const [showTrainerPage, setShowTrainerPage] = useState(false);
   const [reviewIndex, setReviewIndex] = useState(0);
+  const [selectedArticle, setSelectedArticle] = useState(null);
   const closePages = () => setPagesOpen(false);
+
+  useEffect(() => {
+    if (!selectedArticle) return undefined;
+    const closeOnEscape = (event) => { if (event.key === "Escape") setSelectedArticle(null); };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [selectedArticle]);
 
   useEffect(() => { document.title = "FitGenAI | Train with purpose"; }, []);
 
@@ -240,13 +248,24 @@ export default function Landing({ onGetInTouch }) {
           <div className="fitgen-articles__track">
             {[0, 1].map((copy) => <div className="fitgen-articles__group" key={copy} aria-hidden={copy === 1}>
               {fitnessArticles.map((article) => <article className="fitgen-article-card" key={`${copy}-${article.title}`}>
-                <div className="fitgen-article-card__photo"><img src={article.image} alt="" loading="lazy" /><span>{article.category}</span><b>READ THE ARTICLE <Arrow /></b></div>
+                <div className="fitgen-article-card__photo"><img src={article.image} alt="" loading="lazy" /><span>{article.category}</span><button type="button" onClick={() => setSelectedArticle(article)}>READ THE ARTICLE <Arrow /></button></div>
                 <h3>{article.title}</h3>
               </article>)}
             </div>)}
           </div>
         </div>
       </section>
+      {selectedArticle && <div className="fitgen-article-dialog" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedArticle(null); }}>
+        <article className="fitgen-article-dialog__panel" role="dialog" aria-modal="true" aria-labelledby="fitgen-article-title">
+          <button className="fitgen-article-dialog__close" type="button" aria-label="Close article" onClick={() => setSelectedArticle(null)}>×</button>
+          <p className="fitgen-kicker">// {selectedArticle.category} //</p>
+          <h2 id="fitgen-article-title">{selectedArticle.title}</h2>
+          <p className="fitgen-article-dialog__intro">{selectedArticle.intro}</p>
+          <div className="fitgen-article-dialog__sections">{selectedArticle.sections.map((section) => <section key={section.heading}><h3>{section.heading}</h3><p>{section.text}</p></section>)}</div>
+          <p className="fitgen-article-dialog__takeaway"><strong>FITGENAI TAKEAWAY</strong>{selectedArticle.takeaway}</p>
+          <button className="fitgen-article-dialog__back" type="button" onClick={() => setSelectedArticle(null)}>BACK TO ARTICLES <Arrow /></button>
+        </article>
+      </div>}
       <section className="fitgen-review" aria-label="FitGenAI member reviews" aria-live="polite">
         <span className="fitgen-review__cross fitgen-review__cross--left" aria-hidden="true">×</span>
         <span className="fitgen-review__cross fitgen-review__cross--right" aria-hidden="true">×</span>
