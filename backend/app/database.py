@@ -1,6 +1,7 @@
 
 import json
 import sqlite3
+from datetime import datetime, timedelta, timezone
 
 from app.config import DATABASE_PATH
 
@@ -59,7 +60,108 @@ def init_db():
             """
         )
 
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS gym_checkins (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                checked_in_at TEXT NOT NULL,
+                checked_out_at TEXT,
+                checkout_reason TEXT,
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+            )
+            """
+        )
+        connection.execute(
+            """
+            CREATE UNIQUE INDEX IF NOT EXISTS one_open_gym_checkin_per_user
+            ON gym_checkins(user_id) WHERE checked_out_at IS NULL
+            """
+        )
+
         connection.commit()
+
+
+def _expire_gym_checkins(now: datetime):
+    cutoff = now - timedelta(hours=3)
+    with get_connection() as connection:
+        active = connection.execute(
+            "SELECT id, checked_in_at FROM gym_checkins WHERE checked_out_at IS NULL"
+        ).fetchall()
+        for row in active:
+            checked_in_at = datetime.fromisoformat(row["checked_in_at"])
+            if checked_in_at <= cutoff:
+                auto_checkout = checked_in_at + timedelta(hours=3)
+                connection.execute(
+                    """
+                    UPDATE gym_checkins
+                    SET checked_out_at = ?, checkout_reason = 'automatic'
+                    WHERE id = ? AND checked_out_at IS NULL
+                    """,
+                    (auto_checkout.isoformat(), row["id"]),
+                )
+        connection.commit()
+
+
+def get_gym_occupancy(user_id: int):
+    now = datetime.now(timezone.utc)
+    _expire_gym_checkins(now)
+    with get_connection() as connection:
+        count = connection.execute(
+            "SELECT COUNT(*) AS total FROM gym_checkins WHERE checked_out_at IS NULL"
+        ).fetchone()["total"]
+        row = connection.execute(
+            """
+            SELECT checked_in_at
+            FROM gym_checkins
+            WHERE user_id = ? AND checked_out_at IS NULL
+            ORDER BY id DESC LIMIT 1
+            """,
+            (user_id,),
+        ).fetchone()
+    return {
+        "member_count": count,
+        "is_checked_in": bool(row),
+        "checked_in_at": row["checked_in_at"] if row else None,
+        "auto_checkout_at": (datetime.fromisoformat(row["checked_in_at"]) + timedelta(hours=3)).isoformat() if row else None,
+        "updated_at": now.isoformat(),
+    }
+
+
+def create_gym_checkin(user_id: int):
+    now = datetime.now(timezone.utc)
+    _expire_gym_checkins(now)
+    try:
+        with get_connection() as connection:
+            current = connection.execute(
+                "SELECT checked_in_at FROM gym_checkins WHERE user_id = ? AND checked_out_at IS NULL",
+                (user_id,),
+            ).fetchone()
+            if current:
+                return False
+            connection.execute(
+                "INSERT INTO gym_checkins (user_id, checked_in_at) VALUES (?, ?)",
+                (user_id, now.isoformat()),
+            )
+            connection.commit()
+    except sqlite3.IntegrityError:
+        return False
+    return True
+
+
+def end_gym_checkin(user_id: int):
+    now = datetime.now(timezone.utc)
+    _expire_gym_checkins(now)
+    with get_connection() as connection:
+        cursor = connection.execute(
+            """
+            UPDATE gym_checkins SET checked_out_at = ?, checkout_reason = 'member'
+            WHERE user_id = ? AND checked_out_at IS NULL
+            """,
+            (now.isoformat(), user_id),
+        )
+        connection.commit()
+    return cursor.rowcount > 0
 
 
 def get_user_by_email(email: str):

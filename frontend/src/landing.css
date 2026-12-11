@@ -166,7 +166,8 @@
 .fitgen-trainer-row__name { flex:0 0 auto; font-family:Impact,"Arial Narrow",sans-serif; font-size:clamp(21px,2.15vw,31px); line-height:1; text-transform:uppercase; }
 .fitgen-trainer-row__role { color:#575853; font-size:11px; font-weight:800; letter-spacing:.06em; }
 .fitgen-trainer-row__social { margin-left:auto; display:flex; gap:9px; }
-.fitgen-trainer-row__social i { width:44px; height:44px; display:grid; place-items:center; background:var(--fg-lime); color:#171717; font-size:25px; font-style:normal; font-weight:700; }
+.fitgen-trainer-row__social i { width:44px; height:44px; display:grid; place-items:center; background:var(--fg-lime); color:#171717; font-style:normal; font-weight:700; }
+.fitgen-trainer-row__social svg { width:21px; height:21px; display:block; }
 .fitgen-trainer-row.is-active .fitgen-trainer-row__social i { background:#fff; }
 .fitgen-trainer-row__arrow { width:58px; height:58px; display:grid; place-items:center; background:#111; color:#fff; }
 .fitgen-trainer-row__arrow svg { width:21px; height:21px; }
@@ -190,7 +191,7 @@
 .fitgen-article-card__photo>b { position:absolute; z-index:1; right:15px; bottom:15px; min-height:44px; padding:0 16px; display:flex; align-items:center; gap:12px; background:var(--fg-lime); color:#111; font-size:10px; font-weight:800; letter-spacing:.09em; }
 .fitgen-article-card__photo>b svg { width:15px; height:15px; }
 .fitgen-article-card h3 { min-height:54px; margin:18px 0 0; font-family:Impact,"Arial Narrow",sans-serif; font-size:clamp(20px,2vw,25px); line-height:1.12; text-transform:uppercase; }
-.fitgen-review { min-height:460px; position:relative; margin:92px max(13px,calc((100vw - 1472px)/2)) 0; padding:142px 104px 78px; display:grid; place-items:center; overflow:hidden; background:#111; color:#fff; }
+.fitgen-review { min-height:610px; position:relative; margin:-16px 0 0; padding:154px 104px 82px; display:grid; place-items:center; overflow:hidden; background:#111; color:#fff; }
 .fitgen-review__mark { position:absolute; z-index:2; top:-20px; left:50%; display:flex; gap:12px; transform:translateX(-50%); }
 .fitgen-review__mark i { display:block; width:60px; height:123px; background:var(--fg-lime); }
 .fitgen-review__cross { position:absolute; top:-15px; color:#c5df28; font:700 132px/1 Arial,sans-serif; opacity:.9; pointer-events:none; }
@@ -205,7 +206,7 @@
 .fitgen-review__arrow:hover { background:#fff; color:#111; }
 .fitgen-review__arrow--left { left:0; }
 .fitgen-review__arrow--right { right:0; }
-.fitgen-memberships { padding:112px max(22px,calc((100vw - 1472px)/2)) 104px; background:#ededeb; color:#111; }
+.fitgen-memberships { padding:42px max(22px,calc((100vw - 1472px)/2)) 104px; background:#ededeb; color:#111; }
 .fitgen-memberships__heading { max-width:760px; margin:0 0 48px; }
 .fitgen-memberships__heading .fitgen-kicker { color:#222; font-weight:900; }
 .fitgen-memberships__heading h2 { margin:12px 0 12px; font-family:Impact,"Arial Narrow",sans-serif; font-size:clamp(36px,4.1vw,56px); font-weight:900; line-height:1; color:#111; }
@@ -275,6 +276,7 @@
   .fitgen-benefit { min-height:270px; }
   .fitgen-trainer-row { gap:12px; }
   .fitgen-trainer-row__social i { width:38px; height:38px; }
+  .fitgen-trainer-row__social svg { width:19px; height:19px; }
   .fitgen-trainer-row__arrow { width:48px; height:48px; }
   .fitgen-trainers__preview { width:190px; height:235px; }
   .fitgen-trainers__all.has-lower-preview { margin-top:106px; }
@@ -358,6 +360,7 @@
   .fitgen-trainer-row__role { max-width:30%; font-size:7px; line-height:1.4; }
   .fitgen-trainer-row__social { gap:4px; }
   .fitgen-trainer-row__social i { width:28px; height:32px; font-size:19px; }
+  .fitgen-trainer-row__social svg { width:16px; height:16px; }
   .fitgen-trainer-row__arrow { width:34px; height:38px; }
   .fitgen-trainer-row__arrow svg { width:16px; height:16px; }
   .fitgen-trainers__preview { left:auto; right:82px; width:90px; height:112px; transform:translateY(-50%); animation:none; opacity:.95; }
@@ -368,7 +371,7 @@
   .fitgen-article-card { width:min(80vw,330px); }
   .fitgen-article-card__photo { height:58vw; min-height:205px; max-height:260px; }
   .fitgen-article-card h3 { min-height:48px; margin-top:14px; font-size:21px; }
-  .fitgen-review { min-height:430px; margin:70px 12px 0; padding:112px 49px 62px; }
+  .fitgen-review { min-height:556px; margin:-24px 0 0; padding:112px 49px 62px; }
   .fitgen-review__mark { top:-12px; gap:8px; }
   .fitgen-review__mark i { width:42px; height:85px; }
   .fitgen-review__cross { top:-5px; font-size:84px; }
@@ -377,7 +380,7 @@
   .fitgen-review__content footer strong { font-size:11px; }
   .fitgen-review__content footer span { font-size:10px; }
   .fitgen-review__arrow { width:35px; height:76px; font-size:22px; }
-  .fitgen-memberships { padding:72px 19px; }
+  .fitgen-memberships { padding:32px 19px 72px; }
   .fitgen-memberships__heading { margin-bottom:32px; }
   .fitgen-memberships__heading h2 { font-size:clamp(34px,9vw,48px); }
   .fitgen-memberships__heading>p:last-child { font-size:13px; }
@@ -404,7 +407,7 @@
 @keyframes fitgen-review-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 @media(prefers-reduced-motion:reduce) { .fitgen-home *,.fitgen-home *::before,.fitgen-home *::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; animation-iteration-count:1!important; } }
 
-.fitgen-trial { max-width:1472px; min-height:480px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; background:#111; color:#fff; }
+.fitgen-trial { width:100%; max-width:none; min-height:480px; margin:0; display:grid; grid-template-columns:1fr 1fr; background:#111; color:#fff; }
 .fitgen-trial__visual { min-height:480px; position:relative; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; gap:18px; overflow:hidden; padding:36px; }
 .fitgen-trial__visual::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#000d,transparent 76%),linear-gradient(90deg,#0005,transparent); }
 .fitgen-trial__visual img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; filter:saturate(.8); }

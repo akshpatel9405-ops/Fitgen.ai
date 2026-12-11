@@ -70,6 +70,12 @@ export const api = {
   saveProfile: (profile) =>
     request("/profile", { method: "PUT", body: profile, auth: true }),
 
+  getOccupancy: () => request("/occupancy", { auth: true }),
+
+  checkInToGym: () => request("/occupancy/check-in", { method: "POST", auth: true }),
+
+  checkOutOfGym: () => request("/occupancy/check-out", { method: "POST", auth: true }),
+
   me: () => request("/auth/me", { auth: true }).then((d) => d.user),
 
   logout: () => tokenStore.clear(),
